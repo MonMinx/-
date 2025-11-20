@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nekoashira | STUDIO</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 Cropper.js 用于图片裁切 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/static/logo.png" alt="Logo" class="logo-img">
+            <span class="logo-text">nekoashira <span>STUDIO</span></span>
+        </div>
+        <ul class="nav-links">
+            <li onclick="toggleDarkMode()">🌙 / ☀️</li>
+            <li id="nav-home" class="active" onclick="showPage('home')">首页</li>
+            <li id="nav-services" onclick="showPage('services')">服务&器材</li>
+            <li id="nav-booking" onclick="showPage('booking')">排班表</li>
+            <li id="nav-gallery" onclick="showPage('gallery')">返图画廊</li>
+            <li id="nav-events" onclick="showPage('events')">活动</li>
+            <li id="nav-membership" onclick="showPage('membership')">会员&后台</li>
+            <li id="nav-guestbook" onclick="showPage('guestbook')">留言</li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- 1. 首页 -->
+        <section id="home" class="page active-page">
+            <div class="hero">
+                <h1 id="hero_title">猫 岚 摄 影</h1>
+                <h2 id="hero_subtitle">RAW. REAL. RETRO.</h2>
+
+                <div class="hero-img-container">
+                    <img id="hero_main_img" src="" onerror="this.style.display='none'">
+                    <div id="hero_placeholder">[ 视觉展示区域 ]</div>
+                </div>
+
+                <button class="brutal-btn" onclick="showPage('booking')">查看排班 SCHEDULE</button>
+            </div>
+        </section>
+
+        <!-- 1.5 服务与器材 -->
+        <section id="services" class="page">
+            <h1 class="section-title">服务与军火库 SERVICES & GEAR</h1>
+
+            <!-- Services Grid -->
+            <h2 style="margin-bottom:20px; background:var(--main-black); color:white; display:inline-block; padding:5px 10px;">业务套餐 SERVICES</h2>
+            <div id="services-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 50px;">
+                <!-- JS Injected -->
+            </div>
+
+            <!-- Gear Grid -->
+            <h2 style="margin-bottom:20px; background:var(--main-black); color:white; display:inline-block; padding:5px 10px;">器材展示 GEAR</h2>
+            <div style="overflow-x: auto;">
+                <table class="brutal-table">
+                    <thead><tr><th>NAME</th><th>TYPE</th><th>SPECS</th></tr></thead>
+                    <tbody id="gear-list-body">
+                        <!-- JS Injected -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2. 排班表 -->
+        <section id="booking" class="page">
+            <h1 class="section-title">排班表 CALENDAR</h1>
+
+            <!-- Photographers Profiles -->
+            <div id="photographers-bar" style="display:flex; gap:20px; overflow-x:auto; margin-bottom:30px; padding-bottom:10px;">
+                <!-- JS Injected -->
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-bottom:20px; align-items:center;">
+                <button class="brutal-btn sm" onclick="changeMonth(-1)">PREV MONTH</button>
+                <h2 id="current-month-label">...</h2>
+                <button class="brutal-btn sm" onclick="changeMonth(1)">NEXT MONTH</button>
+            </div>
+
+            <div class="calendar-grid" id="calendar-view">
+                <!-- JS Injected -->
+            </div>
+        </section>
+
+        <!-- 3. 画廊 -->
+        <section id="gallery" class="page">
+            <h1 class="section-title">返图画廊</h1>
+
+            <div class="gallery-controls" style="margin-bottom: 30px;">
+                <div class="filter-buttons" style="margin-bottom: 20px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <button class="brutal-btn sm active" onclick="filterGallery('all', this)">ALL</button>
+                    <button class="brutal-btn sm" onclick="filterGallery('cosplay', this)">COSPLAY</button>
+                    <button class="brutal-btn sm" onclick="filterGallery('portrait', this)">PORTRAIT</button>
+                    <button class="brutal-btn sm" onclick="filterGallery('event', this)">EVENT</button>
+                    <button class="brutal-btn sm" onclick="filterGallery('other', this)">OTHER</button>
+                </div>
+
+                <div class="upload-box" style="border: 2px dashed var(--main-black); padding: 20px; background: #fff;">
+                    <h3>上传返图 (自动压缩)</h3>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <select id="gallery-category" style="width:auto; margin-bottom:0;">
+                            <option value="cosplay">Cosplay</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="event">Event</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="file" id="gallery-upload" accept="image/*" style="width:auto; margin-bottom:0;">
+                        <button class="brutal-btn sm" onclick="uploadGalleryPhoto()">上传 UPLOAD</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-masonry" id="gallery-list"></div>
+        </section>
+
+        <!-- 4. 活动 -->
+        <section id="events" class="page">
+            <h1 class="section-title">近期活动</h1>
+            <div id="events-list" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- JS Injected -->
+            </div>
+        </section>
+
+        <!-- 5. 会员 & 后台 -->
+        <section id="membership" class="page">
+            <h1 class="section-title">会员 & 后台</h1>
+
+            <!-- 登录框 -->
+            <div class="login-container">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="toggleAuthMode('login')">登录</button>
+                    <button class="tab-btn" onclick="toggleAuthMode('register')">注册</button>
+                </div>
+                <div id="login-form-area" class="login-box">
+                    <h3 id="auth-title">用户登录</h3>
+                    <input type="text" id="auth-user" placeholder="用户名">
+                    <input type="password" id="auth-pass" placeholder="密码">
+
+                    <button id="btn-login" class="brutal-btn full" onclick="handleLogin()">登录</button>
+                    <button id="btn-register" class="brutal-btn full" onclick="handleRegister()" style="display:none;">注册</button>
+                </div>
+            </div>
+
+            <!-- 后台管理面板 (默认隐藏) -->
+            <div id="admin-panel" style="display:none; margin-top:50px; border:4px solid black; background:white; padding:20px;">
+                <div id="admin-badge" style="background:black; color:white; padding:5px; font-weight:bold;">PANEL</div>
+
+                <!-- A. 排班录入 (管理员可用) -->
+                <div class="admin-section">
+                    <h4>排班录入</h4>
+                    <div class="schedule-form-grid">
+                        <select id="s_type"><option>棚摄</option><option>租棚</option></select>
+                        <select id="s_studio"><option>无影棚</option><option>圣诞棚</option><option>赛博棚</option></select>
+                        <input type="date" id="s_date">
+                        <input type="text" id="s_time" placeholder="时间 (12:00-14:00)">
+                        <input type="text" id="s_photographer" placeholder="摄影师">
+                        <input type="text" id="s_model" placeholder="模特">
+                        <input type="text" id="s_qq" placeholder="QQ">
+                        <input type="text" id="s_role" placeholder="角色">
+                        <button class="brutal-btn" onclick="addSchedule()" style="grid-column: span 2;">添加</button>
+                    </div>
+                </div>
+
+                <!-- A-2. 活动发布 (管理员可用) -->
+                <div class="admin-section">
+                    <h4>活动发布</h4>
+                    <div style="display:flex; gap:10px; flex-direction:column;">
+                        <input type="text" id="new-event-title" placeholder="活动标题">
+                        <textarea id="new-event-content" rows="3" placeholder="活动内容"></textarea>
+                        <label style="font-size:0.9rem;">配图 (可选):</label>
+                        <input type="file" id="new-event-image" accept="image/*">
+                        <button class="brutal-btn sm" onclick="addEvent()">发布活动 POST</button>
+                    </div>
+                    <div id="admin-event-list" style="margin-top:20px;"></div>
+                </div>
+
+                <!-- B. 图片审核 (管理员可用) -->
+                <div class="admin-section">
+                    <h4>待审核图片</h4>
+                    <div id="admin-photo-list" class="review-grid"></div>
+                </div>
+
+                <!-- C. BOSS 专属区域 (仅 Boss 可用) -->
+                <div id="cms-section" class="admin-section" style="display:none; background:#fff0f0; border: 2px solid red;">
+                    <h4 style="color:red;">BOSS 专属：人员与内容管理</h4>
+
+                    <!-- C1. 员工管理 -->
+                    <div style="border: 2px dashed red; padding: 15px; margin-bottom: 20px; background: white;">
+                        <h5>A. 创建管理员账号</h5>
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <input type="text" id="new-staff-user" placeholder="新管理员账号" style="margin:0;">
+                            <input type="text" id="new-staff-pass" placeholder="密码" style="margin:0;">
+                            <button class="brutal-btn sm" onclick="createStaff()">创建</button>
+                        </div>
+
+                        <h5>B. 用户列表 (可删除)</h5>
+                        <div id="user-list-area" style="max-height: 200px; overflow-y: auto; border: 1px solid #ccc; padding: 10px;">
+                            <!-- JS 填充 -->
+                        </div>
+                    </div>
+
+                    <!-- C2. 首页大图管理 -->
+                    <label>C. 首页大图 (支持裁切):</label>
+                    <input type="file" id="hero-crop-input" accept="image/*" style="display:none;" onchange="openCropper(this)">
+                    <button class="brutal-btn sm" onclick="document.getElementById('hero-crop-input').click()">更换图片</button>
+
+                    <div style="margin-top:10px;">
+                        <input type="text" id="edit_hero_title" placeholder="首页标题">
+                        <button class="brutal-btn sm" onclick="saveSiteContent()">保存文字</button>
+                    </div>
+
+                    <!-- C4. 服务与器材管理 -->
+                    <div style="margin-top:30px; border-top: 2px dashed red; padding-top: 10px;">
+                        <label>E. 服务与器材管理 (Services & Gear):</label>
+
+                        <div style="display:flex; gap:10px; margin-bottom:10px; background:#f9f9f9; padding:10px; border:1px solid #ccc;">
+                            <b>添加服务:</b>
+                            <input type="text" id="new-service-name" placeholder="名称" style="margin:0; width:150px;">
+                            <input type="text" id="new-service-price" placeholder="价格" style="margin:0; width:100px;">
+                            <input type="text" id="new-service-desc" placeholder="描述" style="margin:0;">
+                            <button class="brutal-btn sm" onclick="addService()">ADD</button>
+                        </div>
+                        <div id="admin-service-list" style="margin-bottom:20px;"></div>
+
+                        <div style="display:flex; gap:10px; margin-bottom:10px; background:#f9f9f9; padding:10px; border:1px solid #ccc;">
+                            <b>添加器材:</b>
+                            <input type="text" id="new-gear-name" placeholder="名称" style="margin:0; width:150px;">
+                            <select id="new-gear-type" style="margin:0; width:100px;"><option>Camera</option><option>Lens</option><option>Light</option><option>Other</option></select>
+                            <input type="text" id="new-gear-specs" placeholder="参数/规格" style="margin:0;">
+                            <button class="brutal-btn sm" onclick="addGear()">ADD</button>
+                        </div>
+                        <div id="admin-gear-list"></div>
+                    </div>
+
+                    <!-- C5. 摄影师管理 -->
+                    <div style="margin-top:30px; border-top: 2px dashed red; padding-top: 10px;">
+                        <label>F. 摄影师管理 (Photographers):</label>
+                        <div style="display:flex; gap:10px; margin-bottom:10px; background:#f9f9f9; padding:10px; border:1px solid #ccc;">
+                            <input type="text" id="new-photog-name" placeholder="姓名" style="margin:0; width:150px;">
+                            <input type="text" id="new-photog-bio" placeholder="简介" style="margin:0;">
+                            <input type="text" id="new-photog-avatar" placeholder="头像URL (可选)" style="margin:0;">
+                            <button class="brutal-btn sm" onclick="addPhotographer()">ADD</button>
+                        </div>
+                        <div id="admin-photog-list"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 留言板 -->
+        <section id="guestbook" class="page">
+            <h1 class="section-title">留言板 CHAT</h1>
+            <div class="chat-container" id="commentsList"></div>
+            <div class="comment-form" style="margin-top: 20px; display: flex; gap: 10px;">
+                <textarea id="comment-input" rows="2" placeholder="Type a message..." style="margin-bottom:0; flex-grow:1;"></textarea>
+                <button class="brutal-btn" onclick="addComment()">SEND</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 大图查看器 (Lightbox) -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeView()">
+        <span class="close-btn">×</span>
+        <img id="lightbox-img" src="" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- 裁切弹窗 Modal -->
+    <div id="crop-modal" class="modal-overlay">
+        <div class="modal-content crop-modal-content">
+            <h3>裁切图片</h3>
+            <div class="crop-container"><img id="image-to-crop" src=""></div>
+            <div class="modal-actions">
+                <button class="brutal-btn sm" onclick="cancelCrop()">取消</button>
+                <button class="brutal-btn sm" style="background:var(--accent-yellow);" onclick="confirmCrop()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 排班详情 Modal -->
+    <div id="schedule-modal" class="modal-overlay" onclick="closeScheduleModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="max-width:500px;">
+            <h3 style="background:var(--accent-yellow); display:inline-block; padding:5px;">排班详情 DETAILS</h3>
+            <div id="schedule-modal-body" style="margin-top:20px; font-size:1.1rem; line-height:1.8;">
+                <!-- JS Injected -->
+            </div>
+            <button class="brutal-btn full" style="margin-top:20px;" onclick="closeScheduleModal()">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- Footer (含修正后的ICP备案号) -->
+    <footer style="text-align: center; margin-top: 50px; padding: 30px; border-top: 3px solid black; background: var(--accent-yellow);">
+        <p>© 2025 nekoashira STUDIO. ROUGH IS GOOD.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">
+            <a href="https://beian.miit.gov.cn/" target="_blank" style="color: black; text-decoration: none;">
+                ICP备案号：皖ICP备2025101759号-1
+            </a>
+        </p>
+    </footer>
+
+    <!-- 脚本 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
