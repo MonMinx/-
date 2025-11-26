@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-Cors
+Pillow
+Werkzeug
+gunicorn
+flask-socketio
+eventlet
