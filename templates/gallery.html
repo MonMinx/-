@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Gallery</h1>
+</div>
+<div class="gallery-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px; margin-top:20px;">
+    {% for item in items %}
+        <div class="gallery-item">
+            <img src="{{ item.image_url }}" style="width:100%; height:auto; display:block; border:1px solid #333;" loading="lazy">
+        </div>
+    {% else %}
+        <p>No images uploaded yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

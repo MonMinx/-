@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>About Us</h1>
+</div>
+<div class="about-content" style="display:flex; flex-wrap:wrap; gap:40px; margin-top:30px;">
+    <div class="text-area" style="flex:1; min-width:300px;">
+        <p style="white-space: pre-wrap; line-height:1.6;">{{ text }}</p>
+    </div>
+    {% if qr %}
+    <div class="qr-area" style="flex:0 0 200px;">
+        <img src="{{ qr }}" alt="Contact QR" style="width:100%; border:2px solid var(--color-primary);">
+        <p style="text-align:center; font-size:0.8rem; margin-top:10px;">Scan to Contact</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
