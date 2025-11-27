@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Our Services</h1>
+</div>
+<div class="services-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:30px;">
+    <div class="service-card" style="border:1px solid #333; padding:20px;">
+        <h3 style="color:var(--color-primary);">Cosplay Photography</h3>
+        <p>Professional studio lighting and post-processing for your characters.</p>
+    </div>
+    <div class="service-card" style="border:1px solid #333; padding:20px;">
+        <h3 style="color:var(--color-primary);">Commercial Shoots</h3>
+        <p>High-quality product and fashion photography.</p>
+    </div>
+    <div class="service-card" style="border:1px solid #333; padding:20px;">
+        <h3 style="color:var(--color-primary);">Event Coverage</h3>
+        <p>Capturing the best moments of your special events.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero" style="text-align:center; padding:50px 0;">
+    <h1 style="font-size:3rem; color:var(--color-primary); text-transform:uppercase;">NekoAshira Studio</h1>
+    <p style="font-size:1.2rem; margin-top:20px;">Capture the moment. Define the style.</p>
+    <div style="margin-top:40px;">
+        <a href="{{ url_for('services') }}" class="btn">View Services</a>
+        <a href="{{ url_for('gallery') }}" class="btn" style="background:transparent; border:2px solid var(--color-primary); color:white; margin-left:20px;">Gallery</a>
+    </div>
+</div>
+{% endblock %}

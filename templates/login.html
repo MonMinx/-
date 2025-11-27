@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container" style="max-width:400px; margin:50px auto; padding:20px; border:1px solid var(--color-primary);">
+    <h2 style="text-align:center; margin-bottom:20px;">Staff Login</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" style="width:100%;">Login</button>
+    </form>
+</div>
+{% endblock %}
