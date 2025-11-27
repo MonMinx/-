@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NekoAshira | STUDIO</title>
+    <!-- Fonts (Simulating local font stack priority) -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='vendor/socket.io/socket.io.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/cropperjs/cropper.min.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/cropperjs/cropper.min.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <canvas id="theme-canvas"></canvas>
+
+    <!-- Desktop / Tablet Header -->
+    <header class="main-header">
+        <div class="logo">NEKOASHIRA</div>
+        <button class="hamburger" id="hamburger-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="nav-links" id="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-item">首页 (Home)</a>
+            <a href="{{ url_for('services') }}" class="nav-item">服务 (Services)</a>
+            <a href="{{ url_for('gallery') }}" class="nav-item">画廊 (Gallery)</a>
+            <a href="{{ url_for('about') }}" class="nav-item">关于 (About)</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('admin_dashboard') }}" class="nav-item highlight">后台 (Admin)</a>
+                <a href="#" onclick="handleLogout()" class="nav-item">退出</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-item">登录</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content-wrapper">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="flash-msg">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Chat Widget (Floating) -->
+    <div id="chat-widget" class="chat-widget closed">
+        <div class="chat-header" onclick="toggleChat()">
+            <span><i class="fas fa-comments"></i> 留言板</span>
+            <span id="unread-count" class="badge">0</span>
+        </div>
+        <div class="chat-body">
+            <div id="chat-messages" class="messages-area"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="输入消息..." />
+                <button onclick="sendMessage()">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation (App Style) -->
+    <nav class="bottom-nav">
+        <a href="{{ url_for('index') }}" class="nav-btn {% if request.endpoint == 'index' %}active{% endif %}">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="{{ url_for('services') }}" class="nav-btn {% if request.endpoint == 'services' %}active{% endif %}">
+            <i class="fas fa-camera-retro"></i>
+            <span>服务</span>
+        </a>
+        <a href="{{ url_for('gallery') }}" class="nav-btn {% if request.endpoint == 'gallery' %}active{% endif %}">
+            <i class="fas fa-images"></i>
+            <span>画廊</span>
+        </a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-btn {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+                <i class="fas fa-user-shield"></i>
+                <span>管理</span>
+            </a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="nav-btn {% if request.endpoint == 'login' %}active{% endif %}">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </a>
+        {% endif %}
+    </nav>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        function handleLogout() {
+            if(confirm('Confirm logout?')) window.location.href = "{{ url_for('logout') }}";
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
